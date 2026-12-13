@@ -98,7 +98,7 @@ public class TextureAtlas
 
                 // The <Texture> element contains the content path for the Texture2D to load.
                 // So we will retrieve that value then use the content manager to load the texture.
-                string texturePath = root.Element("Texture").Value;
+                string texturePath = root!.Element("Texture")!.Value;
                 atlas.Texture = content.Load<Texture2D>(texturePath);
 
                 // The <Regions> element contains individual <Region> elements, each one describing
