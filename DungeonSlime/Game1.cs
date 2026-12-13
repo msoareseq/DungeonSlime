@@ -9,10 +9,10 @@ namespace DungeonSlime;
 public class Game1 : Core
 {
     // Defines the slime sprite.
-    private Sprite _slime;
+    private AnimatedSprite _slime;
 
     // Defines the bat sprite.
-    private Sprite _bat;
+    private AnimatedSprite _bat;
 
     public Game1() : base("Dungeon Slime", 1280, 720, false)
     {
@@ -32,11 +32,11 @@ public class Game1 : Core
         TextureAtlas atlas = TextureAtlas.FromFile(Content, "images/atlas-definition.xml");
 
         // Create the slime sprite from the atlas.
-        _slime = atlas.CreateSprite("slime");
+        _slime = atlas.CreateAnimatedSprite("slime-animation");
         _slime.Scale = new Vector2(4.0f, 4.0f);
 
         // Create the bat sprite from the atlas.
-        _bat = atlas.CreateSprite("bat");
+        _bat = atlas.CreateAnimatedSprite("bat-animation");
         _bat.Scale = new Vector2(4.0f, 4.0f);
     }
 
@@ -46,7 +46,12 @@ public class Game1 : Core
             Exit();
 
         // TODO: Add your update logic here
-
+        
+        // Update the slime animated sprite.
+        _slime.Update(gameTime);
+        // Update the bay animated sprite.
+        _bat.Update(gameTime);
+        
         base.Update(gameTime);
     }
 
